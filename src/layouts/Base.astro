@@ -106,6 +106,7 @@ const ariaCurrent = (href: string, key: string) =>
         </div>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 14px; color: #D9D9D9">
           {site.instagram && <a href={`https://www.instagram.com/${site.instagram}/`} rel="me" style="min-height: 44px; display: inline-flex; align-items: center">See my latest work on Instagram</a>}
+          {nav.map((n) => <a href={n.href} style="min-height: 44px; display: inline-flex; align-items: center">{n.label}</a>)}
           <a href="/contact/" style="min-height: 44px; display: inline-flex; align-items: center">Contact</a>
           <a href="/privacy/" style="min-height: 44px; display: inline-flex; align-items: center">Privacy</a>
           <span>Pleasant Grove, UT</span><span>© 2026 Dawe Digital</span>

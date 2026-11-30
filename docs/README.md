@@ -9,7 +9,7 @@ Astro static site, deployed to GitHub Pages by `.github/workflows/deploy.yml` on
 - `/blog/` blog index and `/blog/batch-film-instagram-reels-medical-clinic/` (article text is Wyatt's, verbatim; hand-written HTML, not Markdown, so quotes stay as written)
 - `404.html` (noindex)
 
-`/work/` doesn't exist yet. Add it (and a nav link and a sitemap entry) once there's real, approved media.
+`/work/` doesn't exist yet. Add it once there's real, approved media: see "When the first work is ready" below.
 
 ## Where things live
 - Facts used on several pages (email, Instagram, form URL, Utah County cities, services, steps, article meta): `src/data/site.ts`. An empty value hides that element everywhere. `cities` feeds the services FAQ and the homepage JSON-LD `areaServed` (Utah County plus each city). The real service area is set in the Google Business Profile; keep the two lists the same.
@@ -39,6 +39,29 @@ Lead emails go to the account that owns the script (`Session.getEffectiveUser()`
 Updating the script: Deploy → Manage deployments → pencil → Version **New version**. Never "New deployment": that makes a new URL and breaks the live form.
 
 If spam gets through: archive the deployment, make a new one, and update `formUrl`.
+
+## When the first work is ready
+Build `/work/` once 1–3 approved pieces exist. One real piece beats none. Never add placeholder work or quotes.
+
+Before a piece goes on the site:
+- The client agreement allows portfolio use.
+- Identifiable staff or customers signed a release. Clinic patients need written HIPAA authorization.
+- Video posted here is muted or uses licensed music. Instagram's music library covers Instagram only.
+- EXIF is stripped (the repo is public).
+
+Media: put a poster image per piece in `src/assets/work/` and link out ("Watch on Instagram" or the live site). The CSP (`default-src 'self'`) blocks embedded players; plain links are fine. A few short, muted MP4 loops can be self-hosted, but every file stays in the repo's history. A paid video host is new infrastructure: decide first.
+
+Each piece needs: title, client (with permission), service tag (Video, Photo, Social, Web, matching `services`), poster image + alt text, link, and a one-line result. The poster and caption must make sense alone, since a client's own post can be deleted later.
+
+Steps:
+1. Add a `work` array to `src/data/site.ts`, next to `services`.
+2. Add `src/pages/work/index.astro` with a BreadcrumbList like the other pages. Copy the `.svc` and `.tag` rules from `ServiceCards.astro` (they are scoped to that component), or move them into `src/styles/global.css`.
+3. Add `'work'` to the `current` prop type in `src/layouts/Base.astro`, and put `{ href: '/work/', label: 'Work', key: 'work' }` first in the `nav` array. The footer reads the same array.
+4. Add a "Selected work" section to the homepage between "What I make" and "How it works".
+5. Add `/work/` to `public/sitemap.xml`.
+6. Replace the homepage hero tiles with posters (keep a static poster under Reduce Motion, and keep the portrait as the first image to load).
+
+Testimonials: add a section when the first real quote arrives (with permission to use the person's name).
 
 ## Before merging to main
 ```bash
