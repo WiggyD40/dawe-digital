@@ -23,7 +23,7 @@ export const services = [
   {
     tag: 'Video',
     name: 'Short-form video & Reels',
-    what: 'We plan your Reels together. I film them in focused shoot days and edit them ready to post.',
+    what: "We plan your Reels together. I film them in focused shoot days and edit them so they're ready to post.",
     who: 'businesses that know they should be posting video and never get to it.',
     get: ['Ideas, hooks, and a shot list planned with you', 'Filming on site, around your schedule', 'Editing with captions, color, and sound', 'Vertical files ready for Reels, TikTok, and Shorts'],
   },
@@ -37,7 +37,7 @@ export const services = [
   {
     tag: 'Social',
     name: 'Social content management',
-    what: 'I handle the calendar, graphics, carousels, and posting, then send a short monthly report in plain English.',
+    what: 'I handle the calendar, graphics, carousels, and posting, then send you a short report each month.',
     who: 'owners who want Instagram and Facebook handled.',
     get: ['A monthly content calendar', 'Graphics and carousels', 'Scheduling and posting to Instagram and Facebook', 'A short monthly report in plain English'],
   },
@@ -46,7 +46,7 @@ export const services = [
     name: 'Website setup',
     what: "No website yet, or one that doesn't look like you anymore? I build a new one or refresh what you have, using the photos and videos I shoot of your business.",
     who: "businesses without a website, or with one that's out of date.",
-    get: ['A new site, or a refresh of the one you have', 'Your own photos and videos built in', 'Pages for your services, location, and contact', 'Shaped around what you ask for'],
+    get: ['A new site, or a refresh of the one you have', 'Your own photos and videos built in', 'Pages for your services, location, and contact', 'Set up on your own domain'],
   },
 ];
 
