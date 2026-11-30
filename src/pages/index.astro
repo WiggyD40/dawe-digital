@@ -115,7 +115,7 @@ const jsonld = {
   <section id="about" class="wrap" aria-labelledby="about-h" style="padding-top: clamp(80px, 9vw, 128px); padding-bottom: clamp(80px, 9vw, 128px)">
     <div style="display: grid; gap: 14px; max-width: 60ch">
       <h2 id="about-h" class="display" style="margin: 0; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.95">Hi, I'm Wyatt</h2>
-      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D9D9D9">I'm based in Pleasant Grove. I shoot on a Canon R8, edit in DaVinci Resolve and CapCut, and study Social Media Marketing at Ensign College.</p>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D9D9D9">I'm based in Pleasant Grove. I shoot on a Canon R8, edit in DaVinci Resolve and CapCut, and study Digital Search Marketing at Ensign College.</p>
       <a href="/about/" style="font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; justify-self: start">More about me</a>
     </div>
   </section>
@@ -176,6 +176,8 @@ const jsonld = {
   }
   @media (min-width: 601px) {
     .tiles { overflow: visible; }
+    /* Shorter cards until real reels fill them; phones keep the 9:16 swipe row. */
+    .face { aspect-ratio: 4 / 5; }
   }
   @media (prefers-reduced-motion: reduce) {
     .tile, .sticker, .hero-copy, .tick, .portrait-wrap { animation: none; }

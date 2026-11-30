@@ -1,12 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+import portrait from '../../assets/wyatt-cutout.png';
 
 const kit = [
   { k: 'Camera', v: 'Canon R8' },
   { k: 'Editing', v: 'DaVinci Resolve and CapCut' },
-  { k: 'School', v: 'Social Media Marketing, Ensign College' },
+  { k: 'School', v: 'Digital Search Marketing, Ensign College' },
   { k: 'Based in', v: 'Pleasant Grove, Utah' },
+];
+
+const how = [
+  { name: 'You work with me', body: 'The person who plans your content is the person who films and edits it. Nothing gets lost between handoffs.' },
+  { name: 'Planned shoot days', body: 'We plan ideas and shots first, then film several pieces in one session, so it fits around your schedule.' },
+  { name: 'You approve it first', body: 'You review every edit before anything goes live.' },
 ];
 
 const jsonld = {
@@ -24,13 +32,33 @@ const jsonld = {
   current="about"
   jsonld={jsonld}
 >
-  <section class="wrap" aria-labelledby="about-h" style="padding-top: clamp(48px, 7vw, 104px); padding-bottom: clamp(64px, 8vw, 112px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 1100px; margin-left: 0">
-    <p class="kicker">About</p>
-    <h1 id="about-h" class="display" style="margin: 0; font-size: clamp(56px, 8vw, 96px); line-height: 0.88">Hi, I'm <span style="color: #EB0352">Wyatt</span></h1>
-    <div style="display: grid; gap: 18px; max-width: 60ch; font-size: 19px; line-height: 1.6; color: #D9D9D9">
-      <p style="margin: 0">Dawe Digital is my one-person content studio in Pleasant Grove. I make Reels, photos, and social content for small businesses in Utah.</p>
-      <p style="margin: 0">I plan it, film it, edit it, and hand you posts that are ready to go. You work directly with me on the plan, the shoot, and the edit.</p>
+  <section class="wrap intro" aria-labelledby="about-h">
+    <div class="intro-text">
+      <p class="kicker">About</p>
+      <h1 id="about-h" class="display" style="margin: 0; font-size: clamp(56px, 8vw, 96px); line-height: 0.88">Hi, I'm <span style="color: #EB0352">Wyatt</span></h1>
+      <div style="display: grid; gap: 18px; max-width: 60ch; font-size: 19px; line-height: 1.6; color: #D9D9D9">
+        <p style="margin: 0">Dawe Digital is my one-person content studio in Pleasant Grove. I make Reels, photos, and social content for small businesses across Utah County.</p>
+        <p style="margin: 0">I plan it, film it, edit it, and hand you posts that are ready to go.</p>
+        <p style="margin: 0">I'm also studying search marketing, so I think about how your content gets found, not only how it looks.</p>
+      </div>
     </div>
+    <div class="photo"><Image src={portrait} alt="Wyatt Dawe" widths={[480, 900]} sizes="(max-width: 1000px) 360px, 420px" loading="eager" /></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="how-h" style="padding-top: clamp(56px, 7vw, 96px)">
+    <h2 id="how-h" class="display" style="margin: 0 0 32px; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.95">How I work</h2>
+    <dl class="how">
+      {how.map((h) => (
+        <div>
+          <dt>{h.name}</dt>
+          <dd>{h.body}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap" aria-labelledby="kit-h" style="padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(64px, 8vw, 112px)">
+    <h2 id="kit-h" class="sr-only">Gear and background</h2>
     <dl class="kit">
       {kit.map((i) => (
         <div>
@@ -43,7 +71,20 @@ const jsonld = {
 </Base>
 
 <style>
-  .kit { margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 24px 40px; max-width: 1000px; }
+  .intro { padding-top: clamp(48px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px 64px; align-items: end; }
+  .intro-text { display: grid; gap: 28px; }
+  .photo { line-height: 0; }
+  /* Fade the bottom of the cutout into the page, as on the homepage. */
+  .photo :global(img) { width: 100%; height: auto; mask-image: linear-gradient(#000 70%, transparent 98%); }
+  @media (max-width: 1000px) {
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .photo { max-width: 360px; }
+  }
+  .how { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px 48px; max-width: 1100px; }
+  .how div { border-top: 2px solid #EB0352; padding-top: 18px; }
+  .how dt { font-weight: 800; font-size: 19px; line-height: 1.35; margin-bottom: 8px; }
+  .how dd { margin: 0; font-size: 17px; line-height: 1.55; color: #D9D9D9; }
+  .kit { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 24px 40px; max-width: 1000px; }
   .kit div { border-top: 2px solid #333; padding-top: 16px; display: grid; gap: 10px; }
   .kit dd { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; }
 </style>
